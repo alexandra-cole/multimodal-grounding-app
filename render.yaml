@@ -1,0 +1,20 @@
+# Render Blueprint for the FastAPI backend (Option A cloud deployment).
+# Render -> New -> Blueprint -> pick this repo. Then set OPENAI_API_KEY and
+# CORS_ORIGINS (your Vercel URL) in the service's Environment tab.
+services:
+  - type: web
+    name: multimodal-grounding-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: VLM_MODEL
+        value: gpt-4o
