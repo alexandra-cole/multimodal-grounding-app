@@ -70,7 +70,7 @@ sequenceDiagram
 
 ```
 multimodal-grounding-app/
-├── README.md · ai_prompt_log.md · VIDEO_SCRIPT.md · SUBMISSION.md
+├── README.md · ai_prompt_log.md
 ├── docker-compose.yml · render.yaml · .gitignore
 ├── backend/
 │   ├── pyproject.toml · .env.example · Dockerfile
